@@ -167,6 +167,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       45% { transform: translate3d(48vw, calc(var(--y) + 6vh), 0) rotate(-6deg) scale(-0.94, 1.05); }
       100% { transform: translate3d(-18vw, var(--y), 0) rotate(8deg) scaleX(-1); }
     }
+    @keyframes wingFlutter {
+      0%, 100% { scale: 1 1; rotate: -3deg; }
+      50% { scale: 0.88 1.08; rotate: 4deg; }
+    }
+    .butterfly-a,
+    .butterfly-b,
+    .butterfly-c {
+      animation: wingFlutter 1.8s ease-in-out infinite;
+      transform-origin: center;
+    }
+    .butterfly-b { animation-delay: -0.6s; animation-duration: 2.1s; }
+    .butterfly-c { animation-delay: -1.1s; animation-duration: 1.5s; }
+    .butterfly-flip { transform: scaleX(-1); }
     .key-idle {
       animation: floatKey 3.2s ease-in-out infinite;
     }
@@ -204,7 +217,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       z-index: 0;
       pointer-events: none;
       background-color: #f5fbf3;
-      background-image: linear-gradient(rgba(245, 251, 243, 0.2), rgba(245, 251, 243, 0.45));
+      background-image:
+        url("images/flower.svg"),
+        url("images/flower.svg"),
+        url("images/flower.svg"),
+        url("images/flower.svg"),
+        url("images/flower.svg"),
+        url("images/flower.svg"),
+        linear-gradient(rgba(245, 251, 243, 0.2), rgba(245, 251, 243, 0.45));
+      background-repeat: no-repeat;
+      background-size: 220px 240px, 180px 196px, 150px 164px, 220px 240px, 180px 196px, 150px 164px, 100% 100%;
+      background-position: left -70px top 18%, left -58px bottom 8%, center top -50px, right -70px top 20%, right -58px bottom 10%, 52% bottom -58px, center;
     }
 
     @media (max-width: 700px) {
@@ -302,6 +325,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       .butterfly-a,
       .butterfly-b,
       .butterfly-c,
+      .flight,
+      .flight-back,
       .key-turning {
         animation: none !important;
         transition-duration: 10ms !important;
@@ -311,18 +336,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-secondary-container selection:text-light-primary">
   <div class="floral-ground" aria-hidden="true"></div>
+  <div class="butterfly-sky" aria-hidden="true">
+    <img src="images/butterfly.svg" alt="" class="flight" style="--y: 10vh; --dur: 16s; --delay: -2s;">
+    <img src="images/butterfly.svg" alt="" class="flight flight-back" style="--y: 28vh; --dur: 20s; --delay: -9s;">
+    <img src="images/butterfly.svg" alt="" class="flight" style="--y: 46vh; --dur: 18s; --delay: -13s;">
+    <img src="images/butterfly.svg" alt="" class="flight flight-back" style="--y: 64vh; --dur: 22s; --delay: -5s;">
+  </div>
 
   <div id="door-threshold" aria-label="Wedding Invitation Entrance Doors" class="relative z-50 min-h-screen w-full bg-light-surface-container-lowest overflow-hidden flex items-center justify-center p-6 md:p-10 transition-opacity duration-content-reveal ease-content-reveal">
     <img src="images/flower.svg" alt="" aria-hidden="true" class="corner-bloom pointer-events-none select-none absolute -top-4 -left-4 w-80 h-64 object-contain opacity-95">
     <img src="images/flower.svg" alt="" aria-hidden="true" class="corner-bloom pointer-events-none select-none absolute -top-4 -right-4 w-80 h-64 object-contain opacity-95 -scale-x-100">
     <img src="images/flower.svg" alt="" aria-hidden="true" class="corner-bloom pointer-events-none select-none absolute -bottom-4 -left-4 w-80 h-64 object-contain opacity-95 -scale-y-100">
     <img src="images/flower.svg" alt="" aria-hidden="true" class="corner-bloom pointer-events-none select-none absolute -bottom-4 -right-4 w-80 h-64 object-contain opacity-95 rotate-180">
-
-    <img src="images/butterfly.svg" alt="" aria-hidden="true" class="butterfly-a pointer-events-none select-none absolute top-24 left-1/4 w-16 h-16 object-contain z-30">
-    <img src="images/butterfly.svg" alt="" aria-hidden="true" class="butterfly-b butterfly-flip pointer-events-none select-none absolute top-32 right-1/4 w-20 h-20 object-contain z-30">
-    <img src="images/butterfly.svg" alt="" aria-hidden="true" class="butterfly-c pointer-events-none select-none absolute top-1/2 left-16 w-14 h-14 object-contain z-30">
-    <img src="images/butterfly.svg" alt="" aria-hidden="true" class="butterfly-a butterfly-flip pointer-events-none select-none absolute bottom-36 right-20 w-16 h-16 object-contain z-30">
-    <img src="images/butterfly.svg" alt="" aria-hidden="true" class="butterfly-b pointer-events-none select-none absolute bottom-24 left-1/3 w-12 h-12 object-contain z-30">
 
     <div id="door-stage" class="door-stage relative z-20 w-full max-w-5xl min-h-[82vh] rounded-t-full rounded-b-xl border-4 border-gold-accent/70 p-2 bg-light-surface-container-lowest/80 shadow-2xl grid grid-cols-2 overflow-hidden">
       <div class="door-leaf-left relative bg-light-primary-container border-r-2 border-gold-accent/70 p-6 md:p-10 flex flex-col justify-between overflow-hidden rounded-tl-full">
@@ -381,14 +406,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </div>
 
   <div id="inside-invitation" hidden class="relative z-10 min-h-screen flex flex-col">
-    <div class="pointer-events-none" aria-hidden="true">
-      <img src="images/butterfly.svg" alt="" class="page-butterfly butterfly-a pointer-events-none select-none fixed top-24 left-[7%] w-16 h-16 object-contain z-40">
-      <img src="images/butterfly.svg" alt="" class="butterfly-b butterfly-flip pointer-events-none select-none fixed top-32 right-[8%] w-20 h-20 object-contain z-40">
-      <img src="images/butterfly.svg" alt="" class="butterfly-c pointer-events-none select-none fixed top-1/2 left-6 w-14 h-14 object-contain z-40">
-      <img src="images/butterfly.svg" alt="" class="butterfly-a butterfly-flip pointer-events-none select-none fixed bottom-28 right-8 w-16 h-16 object-contain z-40">
-      <img src="images/butterfly.svg" alt="" class="butterfly-b pointer-events-none select-none fixed bottom-16 left-1/3 w-12 h-12 object-contain z-40">
-    </div>
-
     <header class="site-header sticky top-0 z-30 bg-light-surface-container-lowest/95 border-b border-light-outline-variant">
       <div class="max-w-6xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
         <a href="#invitation-top" class="flex items-center gap-gutter-sm text-light-primary hover:opacity-80 transition-opacity duration-state-change">
@@ -498,7 +515,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="font-headline text-headline-md text-light-primary">Wave N Lake</span>
               </div>
               <span class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-widest">
-                Velisara Navy Hall
+                Welisara Navy Hall
               </span>
             </div>
 
@@ -561,16 +578,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="lg:col-span-5 flex flex-col justify-between gap-gutter-md bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg">
             <div class="flex flex-col gap-gutter-md">
               <div class="relative rounded-lg overflow-hidden border border-light-outline-variant">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBWvgEhU1esUbsDubyhFZd2jSTp1V60FD8jaj5Ij6Xp7mum0OHQnmdSE9SC73qEa9J0UgBrl3sGhIKbxq9w5ifWScQqCYrLQ8g6gRT1vZky8r3mWFQy-9aeg50ZVAWxqXsUxOTJLRZ9OLyfeTDLTdya9gpaZrj3W2hxkuOFeJuj6YgvWdzzp-m2FY3YMk80rkX3cG7oUW1EQeuWmEM5Tgnd-b5BSarvVUmP5AJF4NPwAHdARnYWX7Qx6oW1" alt="Map to Wave N Lake, Velisara Navy Hall" class="w-full h-52 object-cover">
+                <img src="images/venue-map.jpg" alt="Map of the Welisara area around Wave N Lake and Navy Hall" class="w-full h-52 object-cover object-center">
                 <span class="absolute bottom-3 left-3 inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest/95 border border-gold-accent/60 font-label text-label-sm text-light-primary shadow-sm">
                   <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">location_on</span>
-                  <span>Velisara Navy Hall</span>
+                  <span>Welisara Navy Hall</span>
                 </span>
               </div>
 
               <div class="flex flex-col gap-gutter-xs">
                 <span class="font-label text-label-sm text-light-secondary uppercase tracking-widest">Venue Map &amp; Directions</span>
-                <h2 class="font-headline text-headline-md text-light-primary">Wave N Lake, Velisara</h2>
+                <h2 class="font-headline text-headline-md text-light-primary">Wave N Lake, Welisara</h2>
               </div>
 
               <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface-variant">
@@ -589,7 +606,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </ul>
             </div>
 
-            <a href="https://maps.google.com/?q=Wave+N+Lake+Velisara+Navy+Hall" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-2.5 rounded-full bg-light-surface-container-low text-light-primary font-body text-label-lg border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+            <a href="https://maps.google.com/?q=Wave+N+Lake+Welisara+Navy+Hall" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-2.5 rounded-full bg-light-surface-container-low text-light-primary font-body text-label-lg border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">map</span>
               <span>Open in Google Maps</span>
             </a>
@@ -688,7 +705,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="flex flex-col gap-gutter-xs">
           <span class="font-headline text-headline-sm text-gold-soft">Shenoli &amp; Dinith</span>
           <span class="font-body text-body-md text-light-on-primary/80">
-            15th December 2027 • Wave N Lake, Velisara Navy Hall
+            15th December 2027 • Wave N Lake, Welisara Navy Hall
           </span>
         </div>
         <span class="font-label text-label-sm text-gold-soft uppercase tracking-widest">
