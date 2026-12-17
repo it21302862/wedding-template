@@ -157,17 +157,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       0%, 100% { box-shadow: 0 0 0 0 rgba(184, 150, 74, 0.45); }
       50% { box-shadow: 0 0 0 18px rgba(184, 150, 74, 0); }
     }
-    @keyframes flutterButterfly {
-      0%, 100% { transform: translateY(0px) translateX(0px) rotate(-8deg) scaleX(1); }
-      25% { transform: translateY(-18px) translateX(14px) rotate(-2deg) scaleX(0.72); }
-      50% { transform: translateY(-28px) translateX(22px) rotate(6deg) scaleX(1); }
-      75% { transform: translateY(-12px) translateX(8px) rotate(-4deg) scaleX(0.78); }
+    @keyframes flyAcross {
+      0% { transform: translate3d(-18vw, var(--y), 0) rotate(-14deg); }
+      45% { transform: translate3d(42vw, calc(var(--y) - 7vh), 0) rotate(8deg) scale(0.94, 1.05); }
+      100% { transform: translate3d(112vw, var(--y), 0) rotate(-6deg); }
     }
-    @keyframes flutterButterflyFlip {
-      0%, 100% { transform: translateY(0px) translateX(0px) rotate(8deg) scaleX(-1); }
-      25% { transform: translateY(-16px) translateX(-12px) rotate(2deg) scaleX(-0.72); }
-      50% { transform: translateY(-26px) translateX(-20px) rotate(-6deg) scaleX(-1); }
-      75% { transform: translateY(-10px) translateX(-6px) rotate(4deg) scaleX(-0.78); }
+    @keyframes flyBack {
+      0% { transform: translate3d(112vw, var(--y), 0) rotate(10deg) scaleX(-1); }
+      45% { transform: translate3d(48vw, calc(var(--y) + 6vh), 0) rotate(-6deg) scale(-0.94, 1.05); }
+      100% { transform: translate3d(-18vw, var(--y), 0) rotate(8deg) scaleX(-1); }
     }
     .key-idle {
       animation: floatKey 3.2s ease-in-out infinite;
@@ -175,18 +173,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .seal-pulse {
       animation: pulseSeal 2.8s ease-in-out infinite;
     }
-    .butterfly-a {
-      animation: flutterButterfly 4.2s ease-in-out infinite;
+    .butterfly-sky {
+      position: fixed;
+      inset: 0;
+      z-index: 55;
+      pointer-events: none;
+      overflow: hidden;
     }
-    .butterfly-b {
-      animation: flutterButterfly 5.0s ease-in-out 0.9s infinite;
+    .flight {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 3.5rem;
+      height: 3.5rem;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 8px rgba(8, 40, 28, 0.16));
+      animation: flyAcross var(--dur, 18s) linear infinite;
+      animation-delay: var(--delay, 0s);
     }
-    .butterfly-c {
-      animation: flutterButterfly 4.6s ease-in-out 1.8s infinite;
-    }
-    .butterfly-flip {
-      animation-name: flutterButterflyFlip;
-    }
+    .flight-back { animation-name: flyBack; }
     .key-turning {
       animation: none;
       transform: scale(1.08) rotate(90deg);
@@ -199,17 +204,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       z-index: 0;
       pointer-events: none;
       background-color: #f5fbf3;
-      background-image:
-        linear-gradient(rgba(245, 251, 243, 0.72), rgba(245, 251, 243, 0.82)),
-        url("https://lh3.googleusercontent.com/aida/ALJJyrDrI7l6EScX1OdujhgOovMpuZCTjnhqnNqQ4pvRKzFzWCKe0FG3Gl5E7xZw1iQUbLBJHFBkIc1J_SXGf9dWIbOF_ogsTj5dUD57oGyZjYz6QWdRrwInhHH13ZLAwNDOTr61tH75EVBhhUTVO_YOT2N4bSa4I_IyvWPCvBMLldnUAEbCGuLNAHmOe7dpFtTUsCbBaY1NFcBBgtTrP1SnzE324i3lde1a1yDCWlbRo4zCzHFWsQb5Q9YGvH5Clfg"),
-        url("images/flower.jpg");
-      background-size: auto, 460px, 460px;
-      background-repeat: no-repeat, repeat, repeat;
+      background-image: linear-gradient(rgba(245, 251, 243, 0.2), rgba(245, 251, 243, 0.45));
     }
 
     @media (max-width: 700px) {
       body { overflow-x: hidden; }
-      .floral-ground { background-size: auto, 260px, 260px; }
+      
       #door-threshold {
         min-height: 100svh;
         padding: 10px 12px;
@@ -271,9 +271,27 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       #invitation-top > div { padding: 18px 14px !important; }
       #rsvp { padding: 18px !important; }
       .site-header .headline-name { font-size: 16px; line-height: 20px; }
-      #inside-invitation img.butterfly-a,
-      #inside-invitation img.butterfly-b,
-      #inside-invitation img.butterfly-c { width: 2.75rem; height: 2.75rem; }
+      #door-threshold > img.corner-bloom:nth-of-type(3),
+      #door-threshold > img.corner-bloom:nth-of-type(4) { bottom: 92px; }
+      #door-threshold > img:nth-of-type(5) { top: 68px; left: 2px; right: auto; bottom: auto; }
+      #door-threshold > img:nth-of-type(6) { top: 72px; right: 2px; left: auto; bottom: auto; }
+      #door-threshold > img:nth-of-type(7) { top: auto; bottom: 108px; left: 0; right: auto; }
+      #door-threshold > img:nth-of-type(8) { top: auto; bottom: 96px; right: 0; left: auto; }
+      #door-threshold > img:nth-of-type(9) { top: 128px; left: auto; right: 22%; bottom: auto; }
+      #invitation-top > div > img {
+        width: 6.5rem !important;
+        height: 5rem !important;
+        z-index: 0;
+      }
+      #inside-invitation .pointer-events-none > img {
+        width: 3rem !important;
+        height: 3rem !important;
+      }
+      #inside-invitation .pointer-events-none > img:nth-child(1) { top: 74px; left: 6px; right: auto; }
+      #inside-invitation .pointer-events-none > img:nth-child(2) { top: 74px; right: 6px; left: auto; }
+      #inside-invitation .pointer-events-none > img:nth-child(3) { top: auto; bottom: 14px; left: 8px; }
+      #inside-invitation .pointer-events-none > img:nth-child(4) { top: auto; bottom: 14px; right: 8px; left: auto; }
+      #inside-invitation .pointer-events-none > img:nth-child(5) { display: none; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -295,17 +313,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <div class="floral-ground" aria-hidden="true"></div>
 
   <div id="door-threshold" aria-label="Wedding Invitation Entrance Doors" class="relative z-50 min-h-screen w-full bg-light-surface-container-lowest overflow-hidden flex items-center justify-center p-6 md:p-10 transition-opacity duration-content-reveal ease-content-reveal">
-    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDrcS3smC-mTqAOqMq0jW1FC6hiJKkpqD521NWTYNoBTKy91WVZ_bYSbulAl6Wg_oCZ90hqohfcNALCDrXcG6Sga96k4-bojXDcWrWuAF4Etr97c9AUWEhbBYpOjQtLI6y9-z0IH7BaP4SCPFwas2HcTKR8bUIWWVnoJnEJ-KEmhxAcDuXfxyzTy2dLuDTZ7MiI43VqIHMu221Stgn3_xTV4I8mzOnwhodFQ_J_EPsHEvQJ-BbRIssbzo8w8A" onerror="this.onerror=null;this.src='images/floral-scene.jpg'" alt="" aria-hidden="true" class="pointer-events-none select-none absolute inset-0 w-full h-full object-cover mix-blend-multiply brightness-110 contrast-105 opacity-95">
-    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDrI7l6EScX1OdujhgOovMpuZCTjnhqnNqQ4pvRKzFzWCKe0FG3Gl5E7xZw1iQUbLBJHFBkIc1J_SXGf9dWIbOF_ogsTj5dUD57oGyZjYz6QWdRrwInhHH13ZLAwNDOTr61tH75EVBhhUTVO_YOT2N4bSa4I_IyvWPCvBMLldnUAEbCGuLNAHmOe7dpFtTUsCbBaY1NFcBBgtTrP1SnzE324i3lde1a1yDCWlbRo4zCzHFWsQb5Q9YGvH5Clfg" onerror="this.onerror=null;this.src='images/flower.jpg'" alt="" aria-hidden="true" class="corner-bloom pointer-events-none select-none absolute -top-4 -left-4 w-80 h-64 object-cover mix-blend-multiply brightness-110 contrast-105 opacity-95">
-    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDrI7l6EScX1OdujhgOovMpuZCTjnhqnNqQ4pvRKzFzWCKe0FG3Gl5E7xZw1iQUbLBJHFBkIc1J_SXGf9dWIbOF_ogsTj5dUD57oGyZjYz6QWdRrwInhHH13ZLAwNDOTr61tH75EVBhhUTVO_YOT2N4bSa4I_IyvWPCvBMLldnUAEbCGuLNAHmOe7dpFtTUsCbBaY1NFcBBgtTrP1SnzE324i3lde1a1yDCWlbRo4zCzHFWsQb5Q9YGvH5Clfg" onerror="this.onerror=null;this.src='images/flower.jpg'" alt="" aria-hidden="true" class="corner-bloom pointer-events-none select-none absolute -top-4 -right-4 w-80 h-64 object-cover mix-blend-multiply brightness-110 contrast-105 opacity-95 -scale-x-100">
-    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDrI7l6EScX1OdujhgOovMpuZCTjnhqnNqQ4pvRKzFzWCKe0FG3Gl5E7xZw1iQUbLBJHFBkIc1J_SXGf9dWIbOF_ogsTj5dUD57oGyZjYz6QWdRrwInhHH13ZLAwNDOTr61tH75EVBhhUTVO_YOT2N4bSa4I_IyvWPCvBMLldnUAEbCGuLNAHmOe7dpFtTUsCbBaY1NFcBBgtTrP1SnzE324i3lde1a1yDCWlbRo4zCzHFWsQb5Q9YGvH5Clfg" onerror="this.onerror=null;this.src='images/flower.jpg'" alt="" aria-hidden="true" class="corner-bloom pointer-events-none select-none absolute -bottom-4 -left-4 w-80 h-64 object-cover mix-blend-multiply brightness-110 contrast-105 opacity-95 -scale-y-100">
-    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDrI7l6EScX1OdujhgOovMpuZCTjnhqnNqQ4pvRKzFzWCKe0FG3Gl5E7xZw1iQUbLBJHFBkIc1J_SXGf9dWIbOF_ogsTj5dUD57oGyZjYz6QWdRrwInhHH13ZLAwNDOTr61tH75EVBhhUTVO_YOT2N4bSa4I_IyvWPCvBMLldnUAEbCGuLNAHmOe7dpFtTUsCbBaY1NFcBBgtTrP1SnzE324i3lde1a1yDCWlbRo4zCzHFWsQb5Q9YGvH5Clfg" onerror="this.onerror=null;this.src='images/flower.jpg'" alt="" aria-hidden="true" class="corner-bloom pointer-events-none select-none absolute -bottom-4 -right-4 w-80 h-64 object-cover mix-blend-multiply brightness-110 contrast-105 opacity-95 rotate-180">
+    <img src="images/flower.svg" alt="" aria-hidden="true" class="corner-bloom pointer-events-none select-none absolute -top-4 -left-4 w-80 h-64 object-contain opacity-95">
+    <img src="images/flower.svg" alt="" aria-hidden="true" class="corner-bloom pointer-events-none select-none absolute -top-4 -right-4 w-80 h-64 object-contain opacity-95 -scale-x-100">
+    <img src="images/flower.svg" alt="" aria-hidden="true" class="corner-bloom pointer-events-none select-none absolute -bottom-4 -left-4 w-80 h-64 object-contain opacity-95 -scale-y-100">
+    <img src="images/flower.svg" alt="" aria-hidden="true" class="corner-bloom pointer-events-none select-none absolute -bottom-4 -right-4 w-80 h-64 object-contain opacity-95 rotate-180">
 
-    <img src="https://lh3.googleusercontent.com/aida/ALJJyrA96pbXeC_kNTl-wTR92Iv71lRYQJhXP0-uy7_RvmYvoKyt9jXLnttoi49L3k_BbnXE3R57XCuqrE2x6YBgd5LZot1bmoTIm7DB4H1BCVkmmcP6nLZxNy7lms-3Doz7GrYhQF-kAfky1YChhALwuAWUXm4WO-LO8X9FS3_yFEYgd3Cza4V_KwzhC-KSEf6dyUNhOba_KKZDBCF9iTNXGSZTXuRwMWXF87HInAhxWJDx1px94yZxTtQX1N6u" onerror="this.onerror=null;this.src='images/butterfly.jpg'" alt="" aria-hidden="true" class="butterfly-a pointer-events-none select-none absolute top-24 left-1/4 w-16 h-16 object-contain mix-blend-multiply brightness-110 contrast-110 z-30">
-    <img src="https://lh3.googleusercontent.com/aida/ALJJyrA96pbXeC_kNTl-wTR92Iv71lRYQJhXP0-uy7_RvmYvoKyt9jXLnttoi49L3k_BbnXE3R57XCuqrE2x6YBgd5LZot1bmoTIm7DB4H1BCVkmmcP6nLZxNy7lms-3Doz7GrYhQF-kAfky1YChhALwuAWUXm4WO-LO8X9FS3_yFEYgd3Cza4V_KwzhC-KSEf6dyUNhOba_KKZDBCF9iTNXGSZTXuRwMWXF87HInAhxWJDx1px94yZxTtQX1N6u" onerror="this.onerror=null;this.src='images/butterfly.jpg'" alt="" aria-hidden="true" class="butterfly-b butterfly-flip pointer-events-none select-none absolute top-32 right-1/4 w-20 h-20 object-contain mix-blend-multiply brightness-110 contrast-110 z-30">
-    <img src="https://lh3.googleusercontent.com/aida/ALJJyrA96pbXeC_kNTl-wTR92Iv71lRYQJhXP0-uy7_RvmYvoKyt9jXLnttoi49L3k_BbnXE3R57XCuqrE2x6YBgd5LZot1bmoTIm7DB4H1BCVkmmcP6nLZxNy7lms-3Doz7GrYhQF-kAfky1YChhALwuAWUXm4WO-LO8X9FS3_yFEYgd3Cza4V_KwzhC-KSEf6dyUNhOba_KKZDBCF9iTNXGSZTXuRwMWXF87HInAhxWJDx1px94yZxTtQX1N6u" onerror="this.onerror=null;this.src='images/butterfly.jpg'" alt="" aria-hidden="true" class="butterfly-c pointer-events-none select-none absolute top-1/2 left-16 w-14 h-14 object-contain mix-blend-multiply brightness-110 contrast-110 z-30">
-    <img src="https://lh3.googleusercontent.com/aida/ALJJyrA96pbXeC_kNTl-wTR92Iv71lRYQJhXP0-uy7_RvmYvoKyt9jXLnttoi49L3k_BbnXE3R57XCuqrE2x6YBgd5LZot1bmoTIm7DB4H1BCVkmmcP6nLZxNy7lms-3Doz7GrYhQF-kAfky1YChhALwuAWUXm4WO-LO8X9FS3_yFEYgd3Cza4V_KwzhC-KSEf6dyUNhOba_KKZDBCF9iTNXGSZTXuRwMWXF87HInAhxWJDx1px94yZxTtQX1N6u" onerror="this.onerror=null;this.src='images/butterfly.jpg'" alt="" aria-hidden="true" class="butterfly-a butterfly-flip pointer-events-none select-none absolute bottom-36 right-20 w-16 h-16 object-contain mix-blend-multiply brightness-110 contrast-110 z-30">
-    <img src="https://lh3.googleusercontent.com/aida/ALJJyrA96pbXeC_kNTl-wTR92Iv71lRYQJhXP0-uy7_RvmYvoKyt9jXLnttoi49L3k_BbnXE3R57XCuqrE2x6YBgd5LZot1bmoTIm7DB4H1BCVkmmcP6nLZxNy7lms-3Doz7GrYhQF-kAfky1YChhALwuAWUXm4WO-LO8X9FS3_yFEYgd3Cza4V_KwzhC-KSEf6dyUNhOba_KKZDBCF9iTNXGSZTXuRwMWXF87HInAhxWJDx1px94yZxTtQX1N6u" onerror="this.onerror=null;this.src='images/butterfly.jpg'" alt="" aria-hidden="true" class="butterfly-b pointer-events-none select-none absolute bottom-24 left-1/3 w-12 h-12 object-contain mix-blend-multiply brightness-110 contrast-110 z-30">
+    <img src="images/butterfly.svg" alt="" aria-hidden="true" class="butterfly-a pointer-events-none select-none absolute top-24 left-1/4 w-16 h-16 object-contain z-30">
+    <img src="images/butterfly.svg" alt="" aria-hidden="true" class="butterfly-b butterfly-flip pointer-events-none select-none absolute top-32 right-1/4 w-20 h-20 object-contain z-30">
+    <img src="images/butterfly.svg" alt="" aria-hidden="true" class="butterfly-c pointer-events-none select-none absolute top-1/2 left-16 w-14 h-14 object-contain z-30">
+    <img src="images/butterfly.svg" alt="" aria-hidden="true" class="butterfly-a butterfly-flip pointer-events-none select-none absolute bottom-36 right-20 w-16 h-16 object-contain z-30">
+    <img src="images/butterfly.svg" alt="" aria-hidden="true" class="butterfly-b pointer-events-none select-none absolute bottom-24 left-1/3 w-12 h-12 object-contain z-30">
 
     <div id="door-stage" class="door-stage relative z-20 w-full max-w-5xl min-h-[82vh] rounded-t-full rounded-b-xl border-4 border-gold-accent/70 p-2 bg-light-surface-container-lowest/80 shadow-2xl grid grid-cols-2 overflow-hidden">
       <div class="door-leaf-left relative bg-light-primary-container border-r-2 border-gold-accent/70 p-6 md:p-10 flex flex-col justify-between overflow-hidden rounded-tl-full">
@@ -365,11 +382,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <div id="inside-invitation" hidden class="relative z-10 min-h-screen flex flex-col">
     <div class="pointer-events-none" aria-hidden="true">
-      <img src="https://lh3.googleusercontent.com/aida/ALJJyrA96pbXeC_kNTl-wTR92Iv71lRYQJhXP0-uy7_RvmYvoKyt9jXLnttoi49L3k_BbnXE3R57XCuqrE2x6YBgd5LZot1bmoTIm7DB4H1BCVkmmcP6nLZxNy7lms-3Doz7GrYhQF-kAfky1YChhALwuAWUXm4WO-LO8X9FS3_yFEYgd3Cza4V_KwzhC-KSEf6dyUNhOba_KKZDBCF9iTNXGSZTXuRwMWXF87HInAhxWJDx1px94yZxTtQX1N6u" onerror="this.onerror=null;this.src='images/butterfly.jpg'" alt="" class="page-butterfly butterfly-a pointer-events-none select-none fixed top-24 left-[7%] w-16 h-16 object-contain mix-blend-multiply brightness-110 contrast-110 z-40">
-      <img src="https://lh3.googleusercontent.com/aida/ALJJyrA96pbXeC_kNTl-wTR92Iv71lRYQJhXP0-uy7_RvmYvoKyt9jXLnttoi49L3k_BbnXE3R57XCuqrE2x6YBgd5LZot1bmoTIm7DB4H1BCVkmmcP6nLZxNy7lms-3Doz7GrYhQF-kAfky1YChhALwuAWUXm4WO-LO8X9FS3_yFEYgd3Cza4V_KwzhC-KSEf6dyUNhOba_KKZDBCF9iTNXGSZTXuRwMWXF87HInAhxWJDx1px94yZxTtQX1N6u" onerror="this.onerror=null;this.src='images/butterfly.jpg'" alt="" class="butterfly-b butterfly-flip pointer-events-none select-none fixed top-32 right-[8%] w-20 h-20 object-contain mix-blend-multiply brightness-110 contrast-110 z-40">
-      <img src="https://lh3.googleusercontent.com/aida/ALJJyrA96pbXeC_kNTl-wTR92Iv71lRYQJhXP0-uy7_RvmYvoKyt9jXLnttoi49L3k_BbnXE3R57XCuqrE2x6YBgd5LZot1bmoTIm7DB4H1BCVkmmcP6nLZxNy7lms-3Doz7GrYhQF-kAfky1YChhALwuAWUXm4WO-LO8X9FS3_yFEYgd3Cza4V_KwzhC-KSEf6dyUNhOba_KKZDBCF9iTNXGSZTXuRwMWXF87HInAhxWJDx1px94yZxTtQX1N6u" onerror="this.onerror=null;this.src='images/butterfly.jpg'" alt="" class="butterfly-c pointer-events-none select-none fixed top-1/2 left-6 w-14 h-14 object-contain mix-blend-multiply brightness-110 contrast-110 z-40">
-      <img src="https://lh3.googleusercontent.com/aida/ALJJyrA96pbXeC_kNTl-wTR92Iv71lRYQJhXP0-uy7_RvmYvoKyt9jXLnttoi49L3k_BbnXE3R57XCuqrE2x6YBgd5LZot1bmoTIm7DB4H1BCVkmmcP6nLZxNy7lms-3Doz7GrYhQF-kAfky1YChhALwuAWUXm4WO-LO8X9FS3_yFEYgd3Cza4V_KwzhC-KSEf6dyUNhOba_KKZDBCF9iTNXGSZTXuRwMWXF87HInAhxWJDx1px94yZxTtQX1N6u" onerror="this.onerror=null;this.src='images/butterfly.jpg'" alt="" class="butterfly-a butterfly-flip pointer-events-none select-none fixed bottom-28 right-8 w-16 h-16 object-contain mix-blend-multiply brightness-110 contrast-110 z-40">
-      <img src="https://lh3.googleusercontent.com/aida/ALJJyrA96pbXeC_kNTl-wTR92Iv71lRYQJhXP0-uy7_RvmYvoKyt9jXLnttoi49L3k_BbnXE3R57XCuqrE2x6YBgd5LZot1bmoTIm7DB4H1BCVkmmcP6nLZxNy7lms-3Doz7GrYhQF-kAfky1YChhALwuAWUXm4WO-LO8X9FS3_yFEYgd3Cza4V_KwzhC-KSEf6dyUNhOba_KKZDBCF9iTNXGSZTXuRwMWXF87HInAhxWJDx1px94yZxTtQX1N6u" onerror="this.onerror=null;this.src='images/butterfly.jpg'" alt="" class="butterfly-b pointer-events-none select-none fixed bottom-16 left-1/3 w-12 h-12 object-contain mix-blend-multiply brightness-110 contrast-110 z-40">
+      <img src="images/butterfly.svg" alt="" class="page-butterfly butterfly-a pointer-events-none select-none fixed top-24 left-[7%] w-16 h-16 object-contain z-40">
+      <img src="images/butterfly.svg" alt="" class="butterfly-b butterfly-flip pointer-events-none select-none fixed top-32 right-[8%] w-20 h-20 object-contain z-40">
+      <img src="images/butterfly.svg" alt="" class="butterfly-c pointer-events-none select-none fixed top-1/2 left-6 w-14 h-14 object-contain z-40">
+      <img src="images/butterfly.svg" alt="" class="butterfly-a butterfly-flip pointer-events-none select-none fixed bottom-28 right-8 w-16 h-16 object-contain z-40">
+      <img src="images/butterfly.svg" alt="" class="butterfly-b pointer-events-none select-none fixed bottom-16 left-1/3 w-12 h-12 object-contain z-40">
     </div>
 
     <header class="site-header sticky top-0 z-30 bg-light-surface-container-lowest/95 border-b border-light-outline-variant">
@@ -402,8 +419,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <section id="invitation-top" class="py-section px-page-margin">
         <div class="max-w-5xl mx-auto relative bg-light-surface-container-lowest border border-gold-accent/50 rounded-xl p-8 md:p-16 overflow-hidden">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDrI7l6EScX1OdujhgOovMpuZCTjnhqnNqQ4pvRKzFzWCKe0FG3Gl5E7xZw1iQUbLBJHFBkIc1J_SXGf9dWIbOF_ogsTj5dUD57oGyZjYz6QWdRrwInhHH13ZLAwNDOTr61tH75EVBhhUTVO_YOT2N4bSa4I_IyvWPCvBMLldnUAEbCGuLNAHmOe7dpFtTUsCbBaY1NFcBBgtTrP1SnzE324i3lde1a1yDCWlbRo4zCzHFWsQb5Q9YGvH5Clfg" onerror="this.onerror=null;this.src='images/flower.jpg'" alt="White garden roses and eucalyptus leaves" class="pointer-events-none select-none absolute -top-6 -left-6 w-56 h-44 object-cover mix-blend-multiply brightness-110 contrast-105 opacity-90">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDrI7l6EScX1OdujhgOovMpuZCTjnhqnNqQ4pvRKzFzWCKe0FG3Gl5E7xZw1iQUbLBJHFBkIc1J_SXGf9dWIbOF_ogsTj5dUD57oGyZjYz6QWdRrwInhHH13ZLAwNDOTr61tH75EVBhhUTVO_YOT2N4bSa4I_IyvWPCvBMLldnUAEbCGuLNAHmOe7dpFtTUsCbBaY1NFcBBgtTrP1SnzE324i3lde1a1yDCWlbRo4zCzHFWsQb5Q9YGvH5Clfg" onerror="this.onerror=null;this.src='images/flower.jpg'" alt="" aria-hidden="true" class="pointer-events-none select-none absolute -bottom-6 -right-6 w-56 h-44 object-cover mix-blend-multiply brightness-110 contrast-105 opacity-90 rotate-180">
+          <img src="images/flower.svg" alt="White garden roses and eucalyptus leaves" class="pointer-events-none select-none absolute -top-6 -left-6 w-56 h-44 object-contain opacity-90">
+          <img src="images/flower.svg" alt="" aria-hidden="true" class="pointer-events-none select-none absolute -bottom-6 -right-6 w-56 h-44 object-contain opacity-90 rotate-180">
 
           <div class="relative z-10 border border-light-outline-variant/70 rounded-lg px-gutter-xl py-12 text-center flex flex-col items-center gap-gutter-lg">
             <div class="flex flex-col items-center gap-gutter-xs">
